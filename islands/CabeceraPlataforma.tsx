@@ -6,7 +6,7 @@ import { safeFetch } from "../lib/api.ts";
 interface Props {
   nombre_usuario: string;
   foto_perfil: string;
-  titulo: string;
+  titulo?: string;
   subtitulo: string;
 }
 

@@ -1,0 +1,165 @@
+:root {
+    --comp-button-tonal-container-color: var(--sys-color-secondary-container);
+    --comp-button-tonal-container-color-toggle-unselected: var(--sys-color-secondary-container);
+    --comp-button-tonal-container-color-toggle-selected: var(--sys-color-secondary);
+    --comp-button-tonal-shadow-color: var(--sys-color-shadow);
+    --comp-button-tonal-elevation: var(--sys-elevation-level0);
+    --comp-button-tonal-label-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-label-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-label-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-icon-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-icon-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-icon-color-toggle-selected: var(--sys-color-on-secondary);
+
+    --comp-button-tonal-disabled-container-color: var(--sys-color-on-surface);
+    --comp-button-tonal-disabled-container-opacity: 0.1;
+    --comp-button-tonal-disabled-container-elevation: var(--sys-elevation-level0);
+    --comp-button-tonal-disabled-label-color: var(--sys-color-on-surface);
+    --comp-button-tonal-disabled-label-opacity: 0.38;
+    --comp-button-tonal-disabled-icon-color: var(--sys-color-on-surface);
+    --comp-button-tonal-disabled-icon-opacity: 0.38;
+
+    --comp-button-tonal-hovered-container-layer-state-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-container-layer-state-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-container-layer-state-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-hovered-container-layer-state-opacity: 0.08;
+    --comp-button-tonal-hovered-label-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-label-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-label-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-hovered-icon-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-icon-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-hovered-icon-color-toggle-selected: var(--sys-color-on-secondary);
+
+    --comp-button-tonal-focused-container-layer-state-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-container-layer-state-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-container-layer-state-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-focused-container-layer-state-opacity: 0.1;
+    --comp-button-tonal-focused-container-layer-state-elevation: var(--sys-elevation-level0);
+    --comp-button-tonal-focused-label-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-label-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-label-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-focused-icon-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-icon-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-focused-icon-color-toggle-selected: var(--sys-color-on-secondary);
+
+    --comp-button-tonal-pressed-container-layer-state-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-container-layer-state-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-container-layer-state-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-pressed-container-layer-state-opacity: 0.1;
+    --comp-button-tonal-pressed-container-layer-state-elevation: var(--sys-elevation-level0);
+    --comp-button-tonal-pressed-label-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-label-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-label-color-toggle-selected: var(--sys-color-on-secondary);
+    --comp-button-tonal-pressed-icon-color: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-icon-color-toggle-unselected: var(--sys-color-on-secondary-container);
+    --comp-button-tonal-pressed-icon-color-toggle-selected: var(--sys-color-on-secondary);
+}
+
+
+.tonal.tertiary {
+    --comp-button-tonal-container-color: var(--sys-color-tertiary-container);
+    --comp-button-tonal-container-color-toggle-unselected: var(--sys-color-tertiary-container);
+    --comp-button-tonal-container-color-toggle-selected: var(--sys-color-tertiary);
+    --comp-button-tonal-label-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-label-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-label-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-icon-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-icon-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-icon-color-toggle-selected: var(--sys-color-on-tertiary);
+
+    
+    --comp-button-tonal-hovered-container-layer-state-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-container-layer-state-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-container-layer-state-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-hovered-label-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-label-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-label-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-hovered-icon-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-icon-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-hovered-icon-color-toggle-selected: var(--sys-color-on-tertiary);
+
+    
+    --comp-button-tonal-focused-container-layer-state-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-container-layer-state-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-container-layer-state-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-focused-label-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-label-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-label-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-focused-icon-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-icon-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-focused-icon-color-toggle-selected: var(--sys-color-on-tertiary);
+
+    
+    --comp-button-tonal-pressed-container-layer-state-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-container-layer-state-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-container-layer-state-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-pressed-label-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-label-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-label-color-toggle-selected: var(--sys-color-on-tertiary);
+    --comp-button-tonal-pressed-icon-color: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-icon-color-toggle-unselected: var(--sys-color-on-tertiary-container);
+    --comp-button-tonal-pressed-icon-color-toggle-selected: var(--sys-color-on-tertiary);
+
+}
+.btn.tonal {
+    --comp-button-container-color: var(--comp-button-tonal-container-color);
+    --comp-button-container-color-toggle-unselected: var(--comp-button-tonal-container-color-toggle-unselected);
+    --comp-button-container-color-toggle-selected: var(--comp-button-tonal-container-color-toggle-selected);
+    --comp-button-elevation: var(--comp-button-tonal-elevation);
+    --comp-button-label-color: var(--comp-button-tonal-label-color);
+    --comp-button-label-color-toggle-unselected: var(--comp-button-tonal-label-color);
+    --comp-button-label-color-toggle-selected: var(--comp-button-tonal-label-color);
+    --comp-button-icon-color: var(--comp-button-tonal-icon-color);
+    --comp-button-icon-color-toggle-unselected: var(--comp-button-tonal-icon-color);
+    --comp-button-icon-color-toggle-selected: var(--comp-button-tonal-icon-color);
+
+
+    /* Estados: Disabled */    
+    --comp-button-disabled-container-color: var(--comp-button-tonal-disabled-container-color);
+    --comp-button-disabled-container-opacity: var(--comp-button-tonal-disabled-container-opacity);
+    --comp-button-disabled-container-elevation: var(--sys-elevation-level0);
+    --comp-button-disabled-label-color: var(--comp-button-tonal-disabled-label-color);
+    --comp-button-disabled-label-opacity: var(--comp-button-tonal-disabled-label-opacity);
+    --comp-button-disabled-icon-color: var(--comp-button-tonal-disabled-icon-color);
+    --comp-button-disabled-icon-opacity: var(--comp-button-tonal-disabled-icon-opacity);
+
+    /* Estados: Hover */
+    --comp-button-hovered-container-layer-state-color: var(--comp-button-tonal-hovered-state-layer-color);
+    --comp-button-hovered-container-layer-state-color-toggle-unselected: var(--comp-button-tonal-hovered-state-layer-color);
+    --comp-button-hovered-container-layer-state-color-toggle-selected: var(--comp-button-tonal-hovered-state-layer-color);
+    --comp-button-hovered-container-layer-state-opacity: var(--comp-button-tonal-hovered-state-layer-opacity);
+    --comp-button-hovered-container-layer-state-elevation: var(--sys-elevation-level0);
+    --comp-button-hovered-label-color: var(--comp-button-tonal-hovered-label-color);
+    --comp-button-hovered-label-color-toggle-unselected: var(--comp-button-tonal-hovered-label-color);
+    --comp-button-hovered-label-color-toggle-selected: var(--comp-button-tonal-hovered-label-color);
+    --comp-button-hovered-icon-color: var(--comp-button-tonal-hovered-icon-color);
+    --comp-button-hovered-icon-color-toggle-unselected: var(--comp-button-tonal-hovered-icon-color);
+    --comp-button-hovered-icon-color-toggle-selected: var(--comp-button-tonal-hovered-icon-color);
+
+    
+    /* Estados: Focus */
+    --comp-button-focused-container-layer-state-color: var(--comp-button-tonal-focused-state-layer-color);
+    --comp-button-focused-container-layer-state-color-toggle-unselected: var(--comp-button-tonal-focused-state-layer-color);
+    --comp-button-focused-container-layer-state-color-toggle-selected: var(--comp-button-tonal-focused-state-layer-color);
+    --comp-button-focused-container-layer-state-opacity: var(--comp-button-tonal-focused-state-layer-opacity);
+    --comp-button-focused-container-layer-state-elevation: var(--sys-elevation-level0);
+    --comp-button-focused-label-color: var(--comp-button-tonal-focused-label-color);
+    --comp-button-focused-label-color-toggle-unselected: var(--comp-button-tonal-focused-label-color);
+    --comp-button-focused-label-color-toggle-selected: var(--comp-button-tonal-focused-label-color);
+    --comp-button-focused-icon-color: var(--comp-button-tonal-focused-icon-color);
+    --comp-button-focused-icon-color-toggle-unselected: var(--comp-button-tonal-focused-icon-color);
+    --comp-button-focused-icon-color-toggle-selected: var(--comp-button-tonal-focused-icon-color);
+
+    /* Estados: Pressed */
+    --comp-button-pressed-container-layer-state-color: var(--comp-button-tonal-pressed-state-layer-color);
+    --comp-button-pressed-container-layer-state-color-toggle-unselected: var(--comp-button-tonal-pressed-state-layer-color);
+    --comp-button-pressed-container-layer-state-color-toggle-selected: var(--comp-button-tonal-pressed-state-layer-color);
+    --comp-button-pressed-container-layer-state-opacity: var(--comp-button-tonal-pressed-state-layer-opacity);
+    --comp-button-pressed-container-layer-state-elevation: var(--sys-elevation-level0);
+    --comp-button-pressed-label-color: var(--comp-button-tonal-pressed-label-color);
+    --comp-button-pressed-label-color-toggle-unselected: var(--comp-button-tonal-pressed-label-color);
+    --comp-button-pressed-label-color-toggle-selected: var(--comp-button-tonal-pressed-label-color);
+    --comp-button-pressed-icon-color: var(--comp-button-tonal-pressed-icon-color);
+    --comp-button-pressed-icon-color-toggle-unselected: var(--comp-button-tonal-pressed-icon-color);
+    --comp-button-pressed-icon-color-toggle-selected: var(--comp-button-tonal-pressed-icon-color);
+}

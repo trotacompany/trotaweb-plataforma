@@ -4,6 +4,7 @@ import CabeceraPlataforma from "../../islands/CabeceraPlataforma.tsx";
 import NavRailPrincipal from "../../islands/NavRailPrincipal.tsx";
 import { Head } from "$fresh/runtime.ts";
 
+//Obtener información de la sesión
 export const handler: Handlers<AppProps, State> = {
   GET(_req, ctx) {
     if (!ctx.state.datosPerfil || !ctx.state.datosPerfil.id) {
@@ -30,12 +31,18 @@ export default function Inicio(props: PageProps<AppProps>) {
     <>
       <Head>
         <title>Inicio - TrotaWeb</title>
-        <meta name="description" content="Panel principal de TrotaWeb - Gestiona tus recursos de hosting y almacenamiento" />
+        <meta
+          name="description"
+          content="Panel principal de TrotaWeb - Gestiona tus recursos de hosting y almacenamiento"
+        />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
+      {/* Navigation rail */}
       <NavRailPrincipal url={currentUrl} />
+
       <div class="page-content">
+        {/* Header superior */}
         <CabeceraPlataforma
           titulo="Inicio"
           subtitulo={`${datosPerfil.nombre}`}
@@ -43,19 +50,19 @@ export default function Inicio(props: PageProps<AppProps>) {
           foto_perfil={datosPerfil.url_foto_perfil}
         />
 
-        
         <main class="p-4">
           {/* Contenido seguro del dashboard */}
           <section class="mb-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Tarjetas de información segura */}
               <div class="panel p-4">
-                <span class="title-small mb-2">Miembro desde : </span>
+                <span class="title-small mb-2">Miembro desde :</span>
                 <span class="body-medium">
-                  {datosPerfil.fecha_creacion 
-                    ? new Date(datosPerfil.fecha_creacion).toLocaleDateString('es-ES')
-                    : "Fecha no disponible"
-                  }
+                  {datosPerfil.fecha_creacion
+                    ? new Date(datosPerfil.fecha_creacion).toLocaleDateString(
+                      "es-ES",
+                    )
+                    : "Fecha no disponible"}
                 </span>
               </div>
             </div>
@@ -65,8 +72,8 @@ export default function Inicio(props: PageProps<AppProps>) {
           <section class="mt-8">
             <h3 class="title-small mb-2">Seguridad</h3>
             <p class="body-small text-warning">
-              Esta es una versión alpha. Recuerda mantener tu información segura y 
-              no compartir datos sensibles durante esta fase de pruebas.
+              Esta es una versión alpha. Recuerda mantener tu información segura
+              y no compartir datos sensibles durante esta fase de pruebas.
             </p>
           </section>
         </main>

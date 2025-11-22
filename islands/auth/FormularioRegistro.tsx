@@ -21,7 +21,7 @@ interface RegisterResponse {
   user_id: string;
 }
 
-export default function FormularioRegistro() {
+export default function   FormularioRegistro() {
   const [formData, setFormData] = useState<DatosRegistro>({
     nombre_completo: "",
     correo: "",

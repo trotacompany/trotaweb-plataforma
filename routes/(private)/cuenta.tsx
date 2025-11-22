@@ -5,6 +5,7 @@ import InformacionUsuario from "../../islands/cuenta/informacionUsuario.tsx";
 import NavRailPrincipal from "../../islands/NavRailPrincipal.tsx";
 import { Head } from "$fresh/runtime.ts";
 
+//Obtener información de la sesión
 export const handler: Handlers<AppProps, State> = {
   GET(_req, ctx) {
     if (!ctx.state.datosPerfil?.id) {
@@ -28,9 +29,11 @@ export default function Cuenta(props: PageProps<AppProps>) {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
+      {/* Navigation rail */}
       <NavRailPrincipal url={currentUrl} />
       
       <div class="page-content">
+        {/* Header superior */}
         <CabeceraPlataforma
           titulo="Cuenta"
           subtitulo="Configuración"

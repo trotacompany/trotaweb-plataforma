@@ -2,7 +2,7 @@
 import { JSX } from "preact";
 import MaterialIconFilled from "../islands/MaterialIconFilled.tsx";
 
-interface ButtonFilledProps extends JSX.HTMLAttributes<HTMLButtonElement> {
+interface Props extends JSX.HTMLAttributes<HTMLButtonElement> {
   icon?: string;
   text?: string;
 }
@@ -11,12 +11,13 @@ export function ButtonFilled({
   icon,
   text,
   children,
+  class: className, 
   ...props
-}: ButtonFilledProps) {
+}: Props) {
   return (
     <button
       {...props}
-      class={`btn filled ${props.class ?? ""}`}
+      className={`btn filled ${className ?? ""}`.trim()} 
       disabled={props.disabled}
       type={props.type ?? "button"}
     >

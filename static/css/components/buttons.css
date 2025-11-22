@@ -1,5 +1,6 @@
 /* Imports */
 @import url("./button-filled.css");
+@import url("./button-tonal.css");
 @import url("./button-text.css");
 
 /* Variables */
@@ -89,6 +90,29 @@
     --comp-button-pressed-icon-color: var(--sys-color-on-primary);
     --comp-button-pressed-icon-color-toggle-unselected: var(--sys-color-on-surface-variant);
     --comp-button-pressed-icon-color-toggle-selected: var(--sys-color-on-primary);
+
+
+    /* Tamaños */
+
+    --comp-button-xsmall-container-height : 2rem;
+    --comp-button-xsmall-outline-width : 0.063rem;
+    --comp-button-xsmall-container-height : 2rem;
+    --comp-button-xsmall-label-font: var(--sys-typescale-label-large-font);
+    --comp-button-xsmall-label-weight: var(--sys-typescale-label-large-weight);
+    --comp-button-xsmall-label-size: var(--sys-typescale-label-large-size);
+    --comp-button-xsmall-label-line-height: var(--sys-typescale-label-large-line-height);
+    --comp-button-xsmall-label-tracking: var(--sys-typescale-label-large-tracking);
+
+    --comp-button-xsmall-icon-size: 1.25rem;
+    --comp-button-xsmall-shape-round: var(--sys-shape-corner-full);
+    --comp-button-xsmall-shape-square: var(--sys-shape-corner-medium);
+    --comp-button-xsmall-leading-space: 0.75rem;
+    --comp-button-xsmall-between-icon-label-space: 0.5rem;
+    --comp-button-xsmall-trailing-space: 0.75rem;
+    --comp-button-xsmall-shape-pressed-morph: var(--sys-shape-corner-small);
+    --comp-button-xsmall-selected-container-shape-round: var(--sys-shape-corner-medium);
+    --comp-button-xsmall-selected-container-shape-square: var(--sys-shape-corner-full);
+
 }
 
 /* Estilos base del botón */
@@ -196,4 +220,24 @@
 }
 .btn.toggled-selected:hover {
     color: var(--comp-button-hovered-label-color-toggle-selected);
+}
+.btn .material-icons {
+    width : var(--comp-button-icon-size);
+    height : var(--comp-button-icon-size);
+}
+
+/* Tamaños */
+
+.btn.extra-small {
+    --comp-button-container-height: var(--comp-button-xsmall-container-height);
+    --comp-button-label-font: var(--comp-button-xsmall-label-font);
+    --comp-button-label-line-height: var(--comp-button-xsmall-label-line-height);
+    --comp-button-label-line-size: var(--comp-button-xsmall-label-size);
+    --comp-button-label-line-tracking: var(--comp-button-xsmall-label-tracking);
+    --comp-button-label-line-weight: var(--comp-button-xsmall-label-weight);
+    --comp-button-icon-size: var(--comp-button-xsmall-icon-size);
+
+    --comp-button-leading-space: var(--comp-button-xsmall-leading-space);
+    --comp-button-between-icon-label-space: var(--comp-button-xsmall-between-icon-label-space);
+    --comp-button-trailing-space: var(--comp-button-xsmall-trailing-space);
 }

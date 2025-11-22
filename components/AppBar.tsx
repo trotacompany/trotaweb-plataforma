@@ -18,14 +18,14 @@ export default function AppBar({
   return (
     <div class="comp-appbar" {...props}>
       {leading && <div class="leading">{leading}</div>}
-      
-      {(titulo || subtitulo) && (
-        <div class="title-group">
-          {titulo && <h3 class="title">{titulo}</h3>}
-          {subtitulo && <h4 class="subtitle">{subtitulo}</h4>}
-        </div>
-      )}
-      
+      <div class="title-group">
+        {(titulo || subtitulo) && (
+          <>
+            {titulo && <h3 class="title">{titulo}</h3>}
+            {subtitulo && <h4 class="subtitle">{subtitulo}</h4>}
+          </>
+        )}
+      </div>
       {trailing && <div class="trailing">{trailing}</div>}
     </div>
   );

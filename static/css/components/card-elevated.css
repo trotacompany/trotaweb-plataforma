@@ -1,0 +1,111 @@
+:root{
+    --comp-elevated-card-container-color : var(--sys-color-surface-container-low);
+    --comp-elevated-card-container-elevation : var(--sys-elevation-level1);
+    --comp-elevated-card-container-shape : var(--sys-shape-corner-medium);
+    --comp-elevated-card-container-shadow-color : var(--sys-color-shadow);
+
+    
+    --comp-elevated-card-icon-color : var(--sys-color-primary);
+    --comp-elevated-card-icon-size : 1.5rem;
+
+    --comp-elevated-card-disabled-container-color : var(--sys-color-surface);
+    --comp-elevated-card-disabled-container-opacity : 0.38;
+    --comp-elevated-card-disabled-container-elevation : var(--sys-elevation-level1);
+
+    --comp-elevated-card-hover-container-elevation : var(--sys-elevation-level2);
+    
+    --comp-elevated-card-hover-state-layer-color : var(--sys-color-on-surface);
+    --comp-elevated-card-hover-state-layer-opacity : 0.08;
+
+    
+    --comp-elevated-card-focus-indicator-color : var(--sys-color-secondary);
+    --comp-elevated-card-focus-indicator-thickness : var(--sys-state-focus-indicator-thickness);
+    --comp-elevated-card-focus-indicator-offset : var(--sys-state-focus-indicator-outer-offset);
+    --comp-elevated-card-focus-container-elevation : var(--sys-elevation-level1);
+
+    
+    --comp-elevated-card-focus-state-layer-color : var(--sys-color-on-surface);
+    --comp-elevated-card-focus-state-layer-opacity : 0.1;
+
+    --comp-elevated-card-dragged-container-elevation : var(--sys-elevation-level4);
+    
+    --comp-elevated-card-dragged-state-layer-color : var(--sys-color-on-surface);
+    --comp-elevated-card-dragged-state-layer-opacity : 0.16;
+
+}
+
+.comp-card {
+    position: relative;
+    background-color: var(--comp-elevated-card-container-color);
+    box-shadow: var(--comp-elevated-card-container-elevation);
+    border-radius: var(--comp-elevated-card-container-shape);
+    border: none;
+    outline: none;
+    outline-offset: var(--comp-elevated-card-focus-indicator-offset);
+    width : 100%;
+    text-align: left;
+    transition: box-shadow var(--sys-motion-duration-short2);
+    transition-timing-function: var(--sys-motion-easing-emphasized-accelerate);
+    overflow: auto;
+}
+/* State layer */
+.comp-card:not(:disabled)::before {
+    content: "";
+    position: absolute;
+    top: -0px;
+    left: -0px;
+    width: calc(100% );
+    height: calc(100%);
+    padding: inherit;
+    border: var(--comp-elevated-card-focus-indicator-thickness) solid var(--comp-elevated-card-focus-state-layer-color);
+    background-color: var(--comp-elevated-card-focus-state-layer-color);
+    border-radius: inherit;
+    border: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--sys-motion-duration-short2);
+    transition-timing-function: var(--sys-motion-easing-emphasized);
+}
+.comp-card:not(:disabled):hover::before {
+    opacity: var(--comp-elevated-card-hover-state-layer-opacity);
+}
+.comp-card:not(:disabled):focus::before {
+    opacity: var(--comp-elevated-card-focus-state-layer-opacity);
+}
+
+
+.comp-card:not(:disabled):hover {
+    cursor: pointer;
+    box-shadow: var(--comp-elevated-card-hover-container-elevationainer-elevation);
+}
+.comp-card:not(:disabled):focus {
+    outline: var(--comp-elevated-card-focus-indicator-thickness) solid var(--comp-elevated-card-focus-indicator-color);
+    box-shadow: var(--comp-elevated-card-focus-container-elevationainer-elevation);
+}
+.comp-card:not(:disabled):active {
+    box-shadow: var(--comp-elevated-card-focus-container-elevationainer-elevation);
+}
+
+.comp-card:disabled {
+    background-color: var(--comp-elevated-card-disabled-container-color);
+    box-shadow: var(--comp-elevated-card-disabled-container-elevation);
+    opacity: var(--comp-elevated-card-disabled-container-opacity);
+}
+
+.comp-card:disabled:hover {
+    cursor: not-allowed;
+}
+
+.gap-cards {
+    gap : .5rem;
+}
+
+.comp-card .image {
+    background-size: cover;
+    background-position: center;
+    min-height: 2rem;
+}
+.card-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}

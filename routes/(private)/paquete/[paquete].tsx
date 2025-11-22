@@ -1,15 +1,16 @@
 import { PageProps } from "$fresh/src/server/types.ts";
-import CabeceraPlataforma from "../../../../islands/CabeceraPlataforma.tsx";
-import NavRailPrincipal from "../../../../islands/NavRailPrincipal.tsx";
-import MenuDespliegueTemporal from "../../../../islands/recursos/menuDespliegueTemporal.tsx";
-import { AppProps, State } from "../../../../lib/types.ts";
 import { Handlers } from "$fresh/server.ts";
 import { Head } from "$fresh/runtime.ts";
+import { AppProps, State } from "../../../lib/types.ts";
+import NavRailPrincipal from "../../../islands/NavRailPrincipal.tsx";
+import CabeceraPlataformaSimple from "../../../islands/CabeceraPlataformaSimple.tsx";
+import VisualizadorPaquete from "../../../islands/paquetes/VisualizadorPaquete.tsx";
 
 export interface ServicioDespliegueProps extends AppProps {
   id_paquete: string;
 }
 
+//Obtener información de la sesión
 export const handler: Handlers<ServicioDespliegueProps, State> = {
   GET(_req, ctx) {
     if (!ctx.state.datosPerfil?.id) {
@@ -25,31 +26,32 @@ export const handler: Handlers<ServicioDespliegueProps, State> = {
   },
 };
 
-export default function Despliegue(props: PageProps<ServicioDespliegueProps>) {
+export default function Paquete(
+  props: PageProps<ServicioDespliegueProps>,
+) {
   const { datosPerfil, id_paquete } = props.data;
   const currentUrl = props.url.pathname;
+
   return (
     <>
       <Head>
-        <title>Desplegar APP - TrotaWeb</title>
         <meta name="robots" content="noindex, nofollow" />
+        <title>Paquete - TrotaWeb</title>
       </Head>
+
+      {/* Navigation rail */}
       <NavRailPrincipal url={currentUrl} />
 
       <div class="page-content">
-        <CabeceraPlataforma
-          titulo="Desplegar APP"
-          subtitulo="recursos > servicio de despliegue"
+        {/* Header superior */}
+        <CabeceraPlataformaSimple
+          titulo={``}
+          subtitulo={``}
           nombre_usuario={datosPerfil.nombre}
           foto_perfil={datosPerfil.url_foto_perfil}
         />
-        <div class="panel body-large mt-6">
-          <b>Atención</b>, esta es una solución temporal. Este menú será quitado
-          en las siguientes versiones.
-        </div>
-        <div class="mt-8">
-          <MenuDespliegueTemporal id_paquete={id_paquete} />
-        </div>
+        {/* Muestra un tree view de los recursos del paquete */}
+        <VisualizadorPaquete id_paquete={id_paquete} />
       </div>
     </>
   );

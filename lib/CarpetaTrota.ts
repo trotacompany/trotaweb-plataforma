@@ -1,4 +1,8 @@
+import { safeFetch } from "./api.ts";
+import { PaqueteTrota } from "./PaqueteTrota.ts";
+import { InicializarDespliegueAlfa } from "./recursos/InicializarDespliegueAlfa.ts";
 import { RecursoFactory, RecursoTrotaBase } from "./RecursoTrota.tsx";
+import { ParametrosBD } from "./types/ParametrosDespliegue.ts";
 
 export interface CarpetaTrota {
   id: string;
@@ -15,21 +19,30 @@ export interface CarpetaTrota {
   items: (RecursoTrotaBase | CarpetaTrota)[];
   orden: number;
   padreId?: string;
+  parametros: ParametrosBD;
 
   fechaCreacion: Date;
   fechaModificacion: Date;
   creadoPor: string;
   modificadoPor: string;
 
+  contenidoCargado: boolean;
+  cargandoContenido: boolean;
+
   agregarItem(item: RecursoTrotaBase | CarpetaTrota): void;
   eliminarItem(itemId: string): boolean;
   obtenerRecursos(): RecursoTrotaBase[];
   obtenerSubCarpetas(): CarpetaTrota[];
+  abrirCarpeta(): Promise<void>;
+  cerrarCarpeta(): Promise<void>;
+  toggleCarpeta(): Promise<void>;
   serializar(): string;
 
   onItemAgregado?: (item: RecursoTrotaBase | CarpetaTrota) => void;
   onItemEliminado?: (itemId: string) => void;
   onEstructuraCambiada?: () => void;
+  onCarpetaAbriendo?: (carpeta: CarpetaTrota) => Promise<void>;
+  onCarpetaCerrando?: () => Promise<void>;
 }
 // deno-lint-ignore no-explicit-any
 export function esCarpetaTrota(item: any): item is CarpetaTrota {
@@ -48,7 +61,6 @@ export function esRecursoTrotaBase(item: any): item is RecursoTrotaBase {
 }
 
 export class CarpetaTrotaImpl implements CarpetaTrota {
-  // ✅ Valores por defecto en declaración
   id = "";
   nombre = "";
   tipo: "sistema" | "usuario" = "usuario";
@@ -65,7 +77,10 @@ export class CarpetaTrotaImpl implements CarpetaTrota {
   fechaModificacion = new Date();
   creadoPor = "sistema";
   modificadoPor = "sistema";
+  parametros = {};
   padreId?: string;
+  cargandoContenido = false;
+  contenidoCargado = false;
 
   obtenerRecursos(): RecursoTrotaBase[] {
     return this.items.filter(esRecursoTrotaBase);
@@ -73,7 +88,43 @@ export class CarpetaTrotaImpl implements CarpetaTrota {
   obtenerSubCarpetas(): CarpetaTrota[] {
     return this.items.filter(esCarpetaTrota);
   }
+  async abrirCarpeta(): Promise<void> {
+    if (this.abierto) return;
 
+    try {
+      if (this.onCarpetaAbriendo) {
+        await this.onCarpetaAbriendo(this);
+      }
+
+      this.abierto = true;
+      this.actualizarFechaModificacion();
+    } catch (error) {
+      console.error("Error abriendo carpeta:", error);
+      throw error;
+    }
+  }
+  async cerrarCarpeta(): Promise<void> {
+    if (!this.abierto) return;
+
+    try {
+      if (this.onCarpetaCerrando) {
+        await this.onCarpetaCerrando();
+      }
+
+      this.abierto = false;
+      this.actualizarFechaModificacion();
+    } catch (error) {
+      console.error("Error cerrando carpeta:", error);
+      throw error;
+    }
+  }
+  async toggleCarpeta(): Promise<void> {
+    if (this.abierto) {
+      await this.cerrarCarpeta();
+    } else {
+      await this.abrirCarpeta();
+    }
+  }
   serializar(): string {
     return JSON.stringify({
       id: this.id,
@@ -129,11 +180,15 @@ export class CarpetaTrotaImpl implements CarpetaTrota {
   onItemAgregado?: (item: RecursoTrotaBase | CarpetaTrota) => void;
   onItemEliminado?: (itemId: string) => void;
   onEstructuraCambiada?: () => void;
+  onCarpetaAbriendo?: (carpeta: CarpetaTrota) => Promise<void>;
+  onCarpetaCerrando?: () => Promise<void>;
 }
 
 // Factory para crear carpetas
 export class CarpetaFactory {
-  private static getConfigSistema(): Record<string, Partial<CarpetaTrota>> {
+  private static getConfigSistema(
+    paquete: PaqueteTrota,
+  ): Record<string, Partial<CarpetaTrota>> {
     return {
       "Accesos": {
         icono: "language",
@@ -144,18 +199,60 @@ export class CarpetaFactory {
           this.crearCarpetaUsuario("Creditos"),
           this.crearCarpetaUsuario("Historial"),
         ],
+        icono: "folder_managed",
       },
       "Recursos": {
-        items: [
-          RecursoFactory.crearRecurso("informacion-alfa-v1"),
-        ],
+        items: this.crearRecursosDesdeSuscripciones(paquete),
+        icono: "folder_managed",
       },
     };
   }
 
-  static crearCarpetaSistema(nombre: string): CarpetaTrota {
-    const config = this.getConfigSistema()[nombre] || {};
+  // Aquí se crean los recursos de la carpeta Recursos, estas son carpetas que dentro tienen los items
+  // Por ejemplo, despliegue, tiene multiples items que se dedican a una funcionalidad especifica dentro
+  // del mismo contexto
+  private static crearRecursosDesdeSuscripciones(
+    paquete: PaqueteTrota,
+  ): (RecursoTrotaBase | CarpetaTrota)[] {
+    let itemsFinales: (RecursoTrotaBase | CarpetaTrota)[] = [];
 
+    paquete.recursos?.forEach((recursoSuscrito) => {
+      try {
+        switch (recursoSuscrito.idReferenciaTrota) {
+          case "despliegue-alfa-v1":
+            itemsFinales = itemsFinales.concat(InicializarDespliegueAlfa(recursoSuscrito));
+            break;
+          case "marketing-test-v1":
+            itemsFinales.push(
+              CarpetaFactory.crearCarpetaRecursoDedicado(
+                recursoSuscrito.nombreRecurso,
+                [],
+                async () => {
+                },
+              ),
+            );
+            break;
+          default:
+            //Recurso desconocido
+            // itemsFinales.push(
+            //   CarpetaFactory.crearCarpetaUsuario("Recurso desconocido", []),
+            // );
+            break;
+        }
+      } catch (error) {
+        console.warn(
+          `Error creando recurso ${recursoSuscrito.idReferenciaTrota}:`,
+          error,
+        );
+      }
+    });
+    return itemsFinales;
+  }
+  static crearCarpetaSistema(
+    nombre: string,
+    paquete: PaqueteTrota,
+  ): CarpetaTrota {
+    const config = this.getConfigSistema(paquete)[nombre] || {};
     return new CarpetaTrotaImpl({
       id: `carpeta-${nombre.toLowerCase()}-sistema`,
       nombre,
@@ -167,7 +264,6 @@ export class CarpetaFactory {
       ...config,
     });
   }
-
   static crearCarpetaUsuario(
     nombre: string,
     items: (RecursoTrotaBase | CarpetaTrota)[] = [],
@@ -181,6 +277,23 @@ export class CarpetaFactory {
       esRenombrable: true,
       creadoPor: "usuario",
       items,
+    });
+  }
+  static crearCarpetaRecursoDedicado(
+    nombre: string,
+    items: (RecursoTrotaBase | CarpetaTrota)[] = [],
+    onCarpetaAbriendo: (carpeta: CarpetaTrota) => Promise<void>,
+  ): CarpetaTrota {
+    return new CarpetaTrotaImpl({
+      id: `recurso-${crypto.randomUUID()}`,
+      nombre,
+      tipo: "sistema",
+      icono: "folder_code",
+      esEliminable: true,
+      esRenombrable: true,
+      creadoPor: "usuario",
+      items,
+      onCarpetaAbriendo: (carpeta) => onCarpetaAbriendo(carpeta),
     });
   }
 }

@@ -7,6 +7,7 @@
 @import url('./utils/flex-utilities.css');
 @import url('./utils/spacing-utilities.css');
 @import url('./utils/typography-utilities.css');
+@import url('./components/divider.css');
 @import url('./components/buttons.css');
 @import url('./components/lists.css');
 @import url('./components/textfield-outlined.css');
@@ -14,8 +15,11 @@
 @import url('./components/navigation-rail.css');
 @import url('./components/dialogs.css');
 @import url('./components/appbar.css');
+@import url('./components/card-elevated.css');
+@import url('./components/snackbar.css');
 @import url('./components/carousel.css');
 @import url('./components/switch.css');
+@import url('./components/toolbar.css');
 @import url('./layout-login.css');
 
 :root{
@@ -48,6 +52,12 @@ body {
     flex-direction: row;
     gap : 1rem;
     height: inherit;
+    max-height: 100dvh;
+    overflow:hidden;
+}
+
+.overflow-auto { 
+    overflow: auto;
 }
 
 .page-content{
@@ -60,7 +70,7 @@ body {
     height: inherit;
 }
 
-.material-icons{
+:where(.material-icons){
     background-color: transparent;
     overflow: hidden;
     vertical-align: bottom;
@@ -73,7 +83,7 @@ body {
 .material-icons.vertical{
     transform: rotate(90deg);
 }
-.material-icons.fill{
+:where(.material-icons.fill){
     background-color: transparent;
     overflow: hidden;
     vertical-align: bottom;
@@ -116,11 +126,11 @@ input:-webkit-autofill:active {
     transition: background-color 5000s ease-in-out 0s;
 }
 
-
-
 /* Para cambiar el color del texto autocompletado */
 input:-webkit-autofill {
-    -webkit-text-fill-color: #333 !important;
+    background-color: var(--sys-color-background) !important;
+    color: var(--sys-color-on-background) !important;
+    -webkit-text-fill-color: var(--sys-color-on-background) !important;
 }
 
 /* Para navegadores que no usan WebKit (como Firefox) */
@@ -144,4 +154,8 @@ input:-moz-autofill:focus {
 .contenido-carpeta-trota {
     border-left : 1px dotted var(--sys-color-outline);
     padding-left : 8px;
+}
+
+dialog:-internal-dialog-in-top-layer::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
 }

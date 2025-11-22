@@ -7,10 +7,28 @@ export default function NavRailPrincipal(
   { url }: Props,
 ) {
   const menuItems = [
-    { href: "/inicio", icon: "home", label: "Inicio" },
-    { href: "/paquetes", icon: "deployed_code", label: "Paquetes" },
-    { href: "/cuenta", icon: "settings", label: "Cuenta" },
+    {
+      href: "/inicio",
+      basePaths: ["/inicio"],
+      icon: "home",
+      label: "Inicio",
+    },
+    {
+      href: "/paquetes",
+      basePaths: ["/paquetes", "/paquete"],
+      icon: "deployed_code",
+      label: "Paquetes",
+    },
+    {
+      href: "/cuenta",
+      basePaths: ["/cuenta"],
+      icon: "settings",
+      label: "Cuenta",
+    },
   ];
+  const isActive = (item: typeof menuItems[0]) => {
+    return item.basePaths.some((path) => url.startsWith(path));
+  };
   return (
     <NavRail
       items={
@@ -19,7 +37,7 @@ export default function NavRailPrincipal(
             <a href={item.href} tabIndex={-1} key={item.href}>
               <NavRailItem
                 icon={item.icon}
-                class={url === item.href ? "active" : ""}
+                class={isActive(item) ? "active" : ""}
               >
                 {item.label}
               </NavRailItem>

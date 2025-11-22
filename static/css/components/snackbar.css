@@ -1,0 +1,42 @@
+:root {
+    --comp-snackback-container-color : var(--sys-color-inverse-surface);
+    --comp-snackback-container-shadow-color : var(--sys-color-shadow);
+    --comp-snackback-container-elevation : var(--sys-color-elevation-level3);
+    --comp-snackback-container-shape : var(--sys-shape-corner-extra-small);
+    --comp-snackback-container-with-single-line-height : 3rem;
+    --comp-snackback-container-with-two-line-height : 4.25rem;
+
+    --comp-snackback-label-text-color: var(--sys-color-inverse-primary);
+    --comp-snackback-label-text-font: var(--sys-typescale-label-large-font);
+    --comp-snackback-label-text-weight: var(--sys-typescale-label-large-weight);
+    --comp-snackback-label-text-size: var(--sys-typescale-label-large-size);
+    --comp-snackback-label-text-line-height: var(--sys-typescale-label-large-line-height);
+    --comp-snackback-label-text-tracking: var(--sys-typescale-label-large-tracking);
+
+    --comp-snackback-icon-color : var(--sys-color-inverse-on-surface);
+    --comp-snackback-icon-size : 1.5rem;
+    
+    --comp-snackback-supporting-text-color: var(--sys-color-inverse-on-surface);
+    --comp-snackback-supporting-text-font: var(--sys-typescale-body-medium-font);
+    --comp-snackback-supporting-text-weight: var(--sys-typescale-body-medium-weight);
+    --comp-snackback-supporting-text-size: var(--sys-typescale-body-medium-size);
+    --comp-snackback-supporting-text-line-height: var(--sys-typescale-body-medium-line-height);
+    --comp-snackback-supporting-text-tracking: var(--sys-typescale-body-medium-tracking);
+
+
+    --comp-snackback-hover-label-text-color: var(--sys-color-inverse-primary);
+    --comp-snackback-hover-state-layer-color: var(--sys-color-inverse-primary);
+    --comp-snackback-hover-state-layer-opacity: 0.08;
+    --comp-snackback-icon-hover-color: var(--sys-color-inverse-on-surface);
+    --comp-snackback-icon-hover-state-layer-color: var(--sys-color-inverse-on-surface);
+    --comp-snackback-icon-hover-state-layer-opacity: 0.08;
+
+    
+    --comp-snackback-focus-label-text-color: var(--sys-color-inverse-primary);
+    --comp-snackback-focus-state-layer-color: var(--sys-color-inverse-primary);
+    --comp-snackback-focus-state-layer-opacity: 0.1;
+    --comp-snackback-icon-focus-color: var(--sys-color-inverse-on-surface);
+    --comp-snackback-icon-focus-state-layer-color: var(--sys-color-inverse-on-surface);
+    --comp-snackback-icon-focus-state-layer-opacity: 0.1;
+
+}

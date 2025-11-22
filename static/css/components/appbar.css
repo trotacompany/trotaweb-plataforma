@@ -88,6 +88,7 @@
 
 .comp-appbar.medium .top .leading {
     display: flex;
+    align-items: center;
     flex-direction: row;
     flex: 0 0;
     --comp-icon-button-icon-color: var(--comp-app-bar-leading-icon);
@@ -99,6 +100,7 @@
 .comp-appbar.medium .top .trailing {
     flex: 0 0;
     display: flex;
+    align-items: center;
     flex-direction: row;
     --comp-icon-button-icon-color: var(--comp-app-bar-trailing-icon);
     --comp-icon-button-standard-icon-color: var(--comp-app-bar-trailing-icon);

@@ -5,6 +5,7 @@ import NavRailPrincipal from "../../islands/NavRailPrincipal.tsx";
 import ListadoPaquetes from "../../islands/paquetes/ListadoPaquetes.tsx";
 import { Head } from "$fresh/runtime.ts";
 
+//Obtener información de la sesión
 export const handler: Handlers<AppProps, State> = {
   GET(_req, ctx) {
     if (!ctx.state.datosPerfil?.id) {
@@ -23,14 +24,22 @@ export default function Paquetes(props: PageProps<AppProps>) {
 
   return (
     <>
+      {
+        /*
+        En esta página se muestra un list card de los paquetes del usuario, al seleccionar uno
+        lo manda a detalles
+      */
+      }
       <Head>
         <title>Paquetes - TrotaWeb</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
+      {/* Navigation rail */}
       <NavRailPrincipal url={currentUrl} />
-      
+
       <div class="page-content">
+        {/* Header superior */}
         <CabeceraPlataforma
           titulo="Tus paquetes"
           subtitulo=""

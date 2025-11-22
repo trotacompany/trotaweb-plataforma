@@ -4,8 +4,23 @@
     border-radius: var(--sys-shape-corner-large);
 }
 
+.panel-highest {
+    background-color: var(--sys-color-surface-container-highest);
+    padding: .5rem;
+    border-radius: var(--sys-shape-corner-large);
+}
 .panel-high {
     background-color: var(--sys-color-surface-container-high);
+    padding: .5rem;
+    border-radius: var(--sys-shape-corner-large);
+}
+.panel-low {
+    background-color: var(--sys-color-surface-container-low);
+    padding: .5rem;
+    border-radius: var(--sys-shape-corner-large);
+}
+.panel-lowest {
+    background-color: var(--sys-color-surface-container-lowest);
     padding: .5rem;
     border-radius: var(--sys-shape-corner-large);
 }

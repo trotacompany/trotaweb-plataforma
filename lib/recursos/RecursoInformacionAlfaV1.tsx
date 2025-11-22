@@ -6,7 +6,7 @@ export class RecursoInformacionAlfaV1 extends RecursoTrotaBase {
   constructor() {
     super({
       nombre: "Información Alfa V1",
-      icono: "info",
+      iconoMd: "info",
       parametros: {
       },
     });
@@ -14,7 +14,7 @@ export class RecursoInformacionAlfaV1 extends RecursoTrotaBase {
 
   override renderizar(info_paquete : PaqueteTrota): JSX.Element {
     return (
-      <div class="p-3 panel-high">
+      <div class="p-3 panel">
         <div class="body-large">Información del paquete</div>
         <div class="body-medium">
           ID : {info_paquete.id}<br></br>

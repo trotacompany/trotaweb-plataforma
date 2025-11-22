@@ -1,128 +1,145 @@
-import { useRef, useState } from "preact/hooks";
-import MaterialIcon from "../MaterialIcon.tsx";
-import { ButtonText } from "../../components/ButtonText.tsx";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { CarpetaFactory, CarpetaTrota } from "../../lib/CarpetaTrota.ts";
+import { PaqueteTrota } from "../../lib/PaqueteTrota.ts";
+import ComponenteCarpetaTrota from "../ComponenteCarpetaTrota.tsx";
 import { registrarRecursos } from "../../lib/RegistroRecursos.ts";
 registrarRecursos();
-import { PaqueteTrota } from "../../lib/PaqueteTrota.ts";
-import { CarpetaFactory, CarpetaTrota } from "../../lib/CarpetaTrota.ts";
-import { RecursoFactory } from "../../lib/RecursoTrota.tsx";
-import ComponenteCarpetaTrota from "../ComponenteCarpetaTrota.tsx";
-
+import AppBar from "../../components/AppBar.tsx";
+import { IconButtonStandard } from "../../components/IconButtonStandard.tsx";
+import LibreriaRecursos from "../recursos/LibreriaRecursos.tsx";
+import { ButtonText } from "../../components/ButtonText.tsx";
+import MaterialIcon from "../MaterialIcon.tsx";
+import { visualizadorRecurso } from "./setup.tsx";
+import MaterialIconFilled from "../MaterialIconFilled.tsx";
 
 interface Props {
   paquete: PaqueteTrota;
 }
 
-//Helper para ver el estatus del paquete
-function getEstatusPaquete(
-  paquete: PaqueteTrota,
-): { descripcion: string; icono_md: string } {
-  const estatusMap = {
-    instalando: {
-      descripcion: "Instalando paquete",
-      icono_md: "deployed_code_history",
-    },
-    detenido: {
-      descripcion: "Paquete detenido", 
-      icono_md: "deployed_code_alert",
-    },
-    ok: {
-      descripcion: "Funcionando",
-      icono_md: "deployed_code",
-    }
-  };
-
-  return estatusMap[paquete.estatus] || {
-    descripcion: "",
-    icono_md: "deployed_code_alert",
-  };
-}
-
-
 export default function ListadoPaquetes(
   { paquete }: Props,
 ) {
-  const dialogNuevoRecursoRef = useRef<HTMLDialogElement>(null);
-  const [carpetas] = useState<CarpetaTrota[]>(() => 
+  const dialogLibreriaRecursosRef = useRef<HTMLDialogElement>(null);
+  const [recursoSeleccionado, setRecursoSeleccionado] = useState<
+    PaqueteTrota[]
+  >([]);
+  const [carpetas, setCarpetas] = useState<CarpetaTrota[]>(() =>
     inicializarCarpetasPorDefecto()
   );
 
+  useEffect(() => {
+    setCarpetas(inicializarCarpetasPorDefecto());
+  }, [paquete]);
+
+  const abrirDialogLibreriaRecursos = (): void => {
+    dialogLibreriaRecursosRef.current?.showModal();
+  };
+  const cerrarDialog = (): void => {
+    dialogLibreriaRecursosRef.current?.close();
+  };
+
   function inicializarCarpetasPorDefecto(): CarpetaTrota[] {
     return [
-      CarpetaFactory.crearCarpetaSistema("Accesos"),
-      CarpetaFactory.crearCarpetaSistema("Finanzas"),
-      CarpetaFactory.crearCarpetaSistema("Recursos"),
-      CarpetaFactory.crearCarpetaUsuario("Despliegue alfa", [
-        RecursoFactory.crearRecurso("subir-despliegue-alfa-v1"),
-        RecursoFactory.crearRecurso("reiniciar-despliegue-alfa-v1"),
-      ]),
+      CarpetaFactory.crearCarpetaSistema("Accesos", paquete),
+      CarpetaFactory.crearCarpetaSistema("Finanzas", paquete),
+      CarpetaFactory.crearCarpetaSistema("Recursos", paquete),
     ];
   }
-  //Destructuring, se hace esto para evitar llamadas multiples
-  const { descripcion, icono_md } = getEstatusPaquete(paquete);
 
   //Estilo especial para el folder tree de paquetes
-  const carpetasStyles = {
-    "--comp-button-text-label-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-icon-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-hovered-label-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-hovered-icon-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-focused-label-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-focused-icon-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-pressed-label-color": "var(--sys-color-on-surface)",
-    "--comp-button-text-pressed-icon-color": "var(--sys-color-on-surface)",
-  };
+  const carpetasStyles = {};
 
   return (
     <>
-      <dialog class="comp-dialog" ref={dialogNuevoRecursoRef}>
+      {/* Encabezado */}
+      <header>
+        <AppBar
+          leading={
+            <a
+              href="/paquetes"
+              tabIndex={-1}
+              aria-label="Volver al listado de paquetes"
+            >
+              <IconButtonStandard aria-label="Botón volver atrás">
+                <MaterialIcon name="arrow_back" />
+              </IconButtonStandard>
+            </a>
+          }
+          titulo={paquete.nombre}
+        />
+      </header>
+
+      {/*  */}
+      <div class="flex" style="height:100%; overflow:auto">
+        <div class="flex-1" style="max-width:360px;min-width:360px;">
+          <div class="pl-4 pr-4 flex flex-col gap-3">
+            {/* Barra de herramientas */}
+            <div class="comp-toolbar docked">
+              <IconButtonStandard
+                onClick={abrirDialogLibreriaRecursos}
+                icon="code_blocks"
+              />
+            </div>
+
+            {/* Lista de carpetas */}
+            <div class="" style={carpetasStyles}>
+              {carpetas.map((carpeta) => (
+                <ComponenteCarpetaTrota
+                  key={carpeta.id}
+                  paquete={paquete}
+                  carpeta={carpeta}
+                  nivel={0}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Renderizar recurso */}
+        <div class="flex-1">
+          {visualizadorRecurso.value != null
+            ? (
+              <div class="panel">
+                <MaterialIcon size={19} name="package_2"/> {paquete.nombre} / <MaterialIcon size={19} name="folder"/> {visualizadorRecurso.value.nombreRecurso} / <MaterialIconFilled size={19} name={visualizadorRecurso.value.iconoMd}/> {visualizadorRecurso.value.nombre} 
+                <div class="divider mt-2 mb-2"></div>
+                {visualizadorRecurso.value.renderizar(paquete)}
+              </div>
+            )
+            : (
+              <>
+                Debe seleccionar un recurso
+              </>
+            )}
+        </div>
+      </div>
+
+      {/*TODO: Dialogo de recursos Remplazar más adelante con una vista*/}
+      <dialog
+        class="comp-dialog"
+        style="--comp-dialog-container-color : var(--sys-color-surface);"
+        ref={dialogLibreriaRecursosRef}
+      >
         <div>
           <div class="icon">
-            <MaterialIcon name="add"/>
+            <MaterialIcon name="code" />
           </div>
-          <div class="headline">Añadir paquete</div>
+          <div class="headline">Recursos</div>
           <div class="supporting-text">
-            Crear paquetes no tiene costo, pero para usarlos debes recargar
-            créditos.
+            Aquí puede suscribir un recurso al paquete <b>{paquete.nombre}</b>.
           </div>
-          <div class="body">
+          <div class="body mb-2 mt-2">
+            <LibreriaRecursos paquete={paquete}></LibreriaRecursos>
           </div>
           <div class="actions">
             <ButtonText
               type="button"
-              onClick={() => {
-                dialogNuevoRecursoRef.current?.close();
-              }}
+              onClick={cerrarDialog}
             >
-              Cancelar
+              Cerrar
             </ButtonText>
           </div>
         </div>
       </dialog>
-
-      {/* Encabezado */}
-      <header class="mb-6">
-        <h2 className="headline-medium">
-          {paquete.nombre}
-        </h2>
-        <div class="body-small">
-          <MaterialIcon size={16} name={icono_md} /> {descripcion}
-        </div>
-      </header>
-
-      {/* Lista de carpetas */}
-      <div style={carpetasStyles}>
-        {carpetas.map((carpeta) => (
-          <>
-            <ComponenteCarpetaTrota
-              key={carpeta.id}
-              paquete={paquete}
-              carpeta={carpeta}
-              nivel={0}
-            />
-          </>
-        ))}
-      </div>
     </>
   );
 }

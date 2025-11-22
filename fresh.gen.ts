@@ -5,7 +5,7 @@
 import * as $_private_middleware from "./routes/(private)/_middleware.ts";
 import * as $_private_cuenta from "./routes/(private)/cuenta.tsx";
 import * as $_private_inicio from "./routes/(private)/inicio.tsx";
-import * as $_private_paquete_paquete_despliegue from "./routes/(private)/paquete/[paquete]/despliegue.tsx";
+import * as $_private_paquete_paquete_ from "./routes/(private)/paquete/[paquete].tsx";
 import * as $_private_paquetes from "./routes/(private)/paquetes.tsx";
 import * as $_404 from "./routes/_404.tsx";
 import * as $_app from "./routes/_app.tsx";
@@ -15,15 +15,19 @@ import * as $api_auth_register from "./routes/api/auth/register.ts";
 import * as $api_private_cuenta_datosBasicos from "./routes/api/private/cuenta/datosBasicos.ts";
 import * as $api_private_cuenta_listadoPaquetes from "./routes/api/private/cuenta/listadoPaquetes.ts";
 import * as $api_private_cuenta_subirFotoPerfil from "./routes/api/private/cuenta/subirFotoPerfil.ts";
+import * as $api_private_paquete_abrirRecurso from "./routes/api/private/paquete/abrirRecurso.ts";
+import * as $api_private_paquete_detallePaquete from "./routes/api/private/paquete/detallePaquete.ts";
 import * as $api_private_paquete_ingresarPaquete from "./routes/api/private/paquete/ingresarPaquete.ts";
 import * as $api_private_paquete_listadoRecursos from "./routes/api/private/paquete/listadoRecursos.ts";
 import * as $api_private_paquete_servicioDespliegueSubir from "./routes/api/private/paquete/servicioDespliegueSubir.ts";
+import * as $api_private_paquete_suscribirseRecurso from "./routes/api/private/paquete/suscribirseRecurso.ts";
 import * as $api_recursos_despliegue_action from "./routes/api/recursos/despliegue/action.ts";
 import * as $api_recursos_recursosDisponibles from "./routes/api/recursos/recursosDisponibles.ts";
 import * as $auth_login from "./routes/auth/login.tsx";
 import * as $auth_registrarse from "./routes/auth/registrarse.tsx";
 import * as $index from "./routes/index.tsx";
 import * as $CabeceraPlataforma from "./islands/CabeceraPlataforma.tsx";
+import * as $CabeceraPlataformaSimple from "./islands/CabeceraPlataformaSimple.tsx";
 import * as $ComponenteCarpetaTrota from "./islands/ComponenteCarpetaTrota.tsx";
 import * as $MaterialIcon from "./islands/MaterialIcon.tsx";
 import * as $MaterialIconFilled from "./islands/MaterialIconFilled.tsx";
@@ -33,6 +37,9 @@ import * as $auth_FormularioRegistro from "./islands/auth/FormularioRegistro.tsx
 import * as $cuenta_informacionUsuario from "./islands/cuenta/informacionUsuario.tsx";
 import * as $paquetes_ListadoPaquetes from "./islands/paquetes/ListadoPaquetes.tsx";
 import * as $paquetes_PanelPaquete from "./islands/paquetes/PanelPaquete.tsx";
+import * as $paquetes_VisualizadorPaquete from "./islands/paquetes/VisualizadorPaquete.tsx";
+import * as $paquetes_setup from "./islands/paquetes/setup.tsx";
+import * as $recursos_LibreriaRecursos from "./islands/recursos/LibreriaRecursos.tsx";
 import * as $recursos_menuDespliegueTemporal from "./islands/recursos/menuDespliegueTemporal.tsx";
 import type { Manifest } from "$fresh/server.ts";
 
@@ -41,8 +48,7 @@ const manifest = {
     "./routes/(private)/_middleware.ts": $_private_middleware,
     "./routes/(private)/cuenta.tsx": $_private_cuenta,
     "./routes/(private)/inicio.tsx": $_private_inicio,
-    "./routes/(private)/paquete/[paquete]/despliegue.tsx":
-      $_private_paquete_paquete_despliegue,
+    "./routes/(private)/paquete/[paquete].tsx": $_private_paquete_paquete_,
     "./routes/(private)/paquetes.tsx": $_private_paquetes,
     "./routes/_404.tsx": $_404,
     "./routes/_app.tsx": $_app,
@@ -55,12 +61,18 @@ const manifest = {
       $api_private_cuenta_listadoPaquetes,
     "./routes/api/private/cuenta/subirFotoPerfil.ts":
       $api_private_cuenta_subirFotoPerfil,
+    "./routes/api/private/paquete/abrirRecurso.ts":
+      $api_private_paquete_abrirRecurso,
+    "./routes/api/private/paquete/detallePaquete.ts":
+      $api_private_paquete_detallePaquete,
     "./routes/api/private/paquete/ingresarPaquete.ts":
       $api_private_paquete_ingresarPaquete,
     "./routes/api/private/paquete/listadoRecursos.ts":
       $api_private_paquete_listadoRecursos,
     "./routes/api/private/paquete/servicioDespliegueSubir.ts":
       $api_private_paquete_servicioDespliegueSubir,
+    "./routes/api/private/paquete/suscribirseRecurso.ts":
+      $api_private_paquete_suscribirseRecurso,
     "./routes/api/recursos/despliegue/action.ts":
       $api_recursos_despliegue_action,
     "./routes/api/recursos/recursosDisponibles.ts":
@@ -71,6 +83,7 @@ const manifest = {
   },
   islands: {
     "./islands/CabeceraPlataforma.tsx": $CabeceraPlataforma,
+    "./islands/CabeceraPlataformaSimple.tsx": $CabeceraPlataformaSimple,
     "./islands/ComponenteCarpetaTrota.tsx": $ComponenteCarpetaTrota,
     "./islands/MaterialIcon.tsx": $MaterialIcon,
     "./islands/MaterialIconFilled.tsx": $MaterialIconFilled,
@@ -80,6 +93,9 @@ const manifest = {
     "./islands/cuenta/informacionUsuario.tsx": $cuenta_informacionUsuario,
     "./islands/paquetes/ListadoPaquetes.tsx": $paquetes_ListadoPaquetes,
     "./islands/paquetes/PanelPaquete.tsx": $paquetes_PanelPaquete,
+    "./islands/paquetes/VisualizadorPaquete.tsx": $paquetes_VisualizadorPaquete,
+    "./islands/paquetes/setup.tsx": $paquetes_setup,
+    "./islands/recursos/LibreriaRecursos.tsx": $recursos_LibreriaRecursos,
     "./islands/recursos/menuDespliegueTemporal.tsx":
       $recursos_menuDespliegueTemporal,
   },

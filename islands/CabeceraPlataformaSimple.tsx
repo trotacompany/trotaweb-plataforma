@@ -1,0 +1,47 @@
+import { IconButtonStandard } from "../components/IconButtonStandard.tsx";
+import MaterialIcon from "./MaterialIcon.tsx";
+import { safeFetch } from "../lib/api.ts";
+import AppBar from "../components/AppBar.tsx";
+
+interface Props {
+  nombre_usuario: string;
+  foto_perfil: string;
+  titulo: string;
+  subtitulo: string;
+}
+
+export default function CabeceraPlataforma(
+  { foto_perfil, titulo, subtitulo }: Props,
+) {
+  async function CerrarSesion() {
+    const response = await safeFetch("/api/auth/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    if (response.success) globalThis.location.href = "/";
+  }
+  return (
+    <>
+      <AppBar
+        leading={
+          <IconButtonStandard
+            style={`background-size:cover; background-color:var(--sys-color-surface-container-high); background-position:center; background-image: url('${foto_perfil}')`}
+          >
+            <MaterialIcon name="" title="Foto de perfil del usuario" />
+          </IconButtonStandard>
+        }
+        title={titulo}
+        subtitulo={subtitulo}
+        trailing={
+          <>
+            <IconButtonStandard
+              onClick={CerrarSesion}
+            >
+              <MaterialIcon name="logout" />
+            </IconButtonStandard>
+          </>
+        }
+      />
+    </>
+  );
+}

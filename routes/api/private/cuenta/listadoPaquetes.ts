@@ -15,8 +15,21 @@ export const handler: Handlers = {
     const body = await req.json();
     const { id_usuario } = body;
 
-    const graphql_request =
-      `query {\r\n    paquetes (id: \"${id_usuario}\"){\r\n        id\r\n        nombre\r\n        creditos\r\n        costoMensual\r\n        creadoPor\r\n        estatus\r\n        fechaCreacion\r\n        idUsuario\r\n        urlFotoPortada\r\n        urlLogo\r\n    }\r\n}`;
+    const graphql_request = `query {
+      paquetes (id: \"${id_usuario}\"){
+          id
+          nombre
+          creditos
+          costoMensual
+          creadoPor
+          estatus
+          fechaCreacion
+          idUsuario
+          urlFotoPortada
+          urlLogo
+          recursos { id idReferenciaTrota nombreRecurso descripcionRecurso iconoMd }
+        }
+      }`;
     const backendResponse = await fetch(
       `${TROTA_ENVIROMENT}/graphql`,
       {

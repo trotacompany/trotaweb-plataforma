@@ -1,11 +1,16 @@
 import { JSX } from "preact/jsx-runtime";
 import { PaqueteTrota } from "./PaqueteTrota.ts";
+import { CarpetaTrota } from "./CarpetaTrota.ts";
 
 export interface RecursoTrota {
   id: string;
   nombre: string;
-  icono: string;
+  nombreRecurso: string;
+  nombrePaquete: string;
+  iconoMd: string;
+  costoBase : number;
   fechaCreacion: Date;
+  idReferenciaTrota: string;
   fechaModificacion: Date;
 
   // parametros del recurso
@@ -23,18 +28,29 @@ export type RecursoTrotaConfig = Partial<RecursoTrota>;
 export class RecursoTrotaBase implements RecursoTrota {
   id: string;
   nombre: string;
-  icono: string;
+  nombreRecurso: string;
+  nombrePaquete: string;
+  iconoMd: string;
+  costoBase : number;
   fechaCreacion: Date;
   fechaModificacion: Date;
+  idReferenciaTrota: string;
   parametros: Record<string, unknown>;
+  carpetaPadre: CarpetaTrota | null;
 
   constructor(config: Partial<RecursoTrota> = {}) {
     this.id = config.id || crypto.randomUUID();
     this.nombre = config.nombre || "Nuevo Recurso";
-    this.icono = config.icono || "widgets";
+    this.nombreRecurso = config.nombreRecurso || "";
+    this.nombrePaquete = config.nombrePaquete || "";
+    this.iconoMd = config.iconoMd || "widgets";
+    this.iconoMd = config.iconoMd || "widgets";
+    this.idReferenciaTrota = config.idReferenciaTrota || "";
+    this.costoBase = config.costoBase || 0;
     this.fechaCreacion = config.fechaCreacion || new Date();
     this.fechaModificacion = config.fechaModificacion || new Date();
     this.parametros = config.parametros || {};
+    this.carpetaPadre = null;
   }
 
   renderizar(infoPaquete: PaqueteTrota): JSX.Element {
@@ -50,7 +66,8 @@ export class RecursoTrotaBase implements RecursoTrota {
     return JSON.stringify({
       id: this.id,
       nombre: this.nombre,
-      icono: this.icono,
+      iconoMd: this.iconoMd,
+      costoBase: this.costoBase,
       fechaCreacion: this.fechaCreacion.toISOString(),
       fechaModificacion: this.fechaModificacion.toISOString(),
       parametros: this.parametros,
@@ -73,9 +90,10 @@ export type RecursoConstructor = () => RecursoTrota;
 export class RecursoFactory {
   private static registry = new Map<string, RecursoConstructor>();
 
-  static crearRecurso(
+  static crearRecursoItem(
     tipo: string,
     config?: RecursoTrotaConfig,
+
   ): RecursoTrotaBase {
     const constructor = this.registry.get(tipo);
     if (!constructor) {
@@ -125,10 +143,10 @@ export class RecursoFactory {
 }
 
 // Helper para crear recursos con tipo seguro
-export function crearRecurso<T extends RecursoTrotaBase>(
+export function crearRecursoItem<T extends RecursoTrotaBase>(
   tipo: string,
   config?: RecursoTrotaConfig,
 ): T {
-  const recurso = RecursoFactory.crearRecurso(tipo, config);
+  const recurso = RecursoFactory.crearRecursoItem(tipo, config);
   return recurso as T;
 }

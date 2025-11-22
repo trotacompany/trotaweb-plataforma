@@ -1,0 +1,54 @@
+:root {
+    --comp-toolbar-standard-container-color : var(--sys-color-surface-container);
+    --comp-toolbar-standard-button-container-color : var(--sys-color-surface-container);
+    --comp-toolbar-standard-selected-button-container-color : var(--sys-color-secondary-container);
+    --comp-toolbar-standard-icon-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-selected-icon-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-label-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-selected-label-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-container-shape : var(--sys-shape-corner-full);
+
+    
+    --comp-toolbar-standard-disabled-icon-color : var(--sys-color-on-surface);
+    --comp-toolbar-standard-disabled-icon-opacity : 0.38;
+    --comp-toolbar-standard-disabled-label-color : var(--sys-color-on-surface);
+    --comp-toolbar-standard-disabled-label-opacity : 0.38;
+
+    --comp-toolbar-standard-hovered-state-layer-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-hovered-selected-state-layer-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-hovered-state-layer-opacity : 0.08;
+    --comp-toolbar-standard-hovered-icon-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-hovered-selected-icon-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-hovered-label-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-hovered-selected-label-color : var(--sys-color-on-secondary-container);
+    
+    --comp-toolbar-standard-focused-state-layer-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-focused-selected-state-layer-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-focused-state-layer-opacity : 0.1;
+    --comp-toolbar-standard-focused-icon-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-focused-selected-icon-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-focused-label-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-focused-selected-label-color : var(--sys-color-on-secondary-container);
+    
+    --comp-toolbar-standard-pressed-state-layer-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-pressed-selected-state-layer-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-pressed-state-layer-opacity : 0.1;
+    --comp-toolbar-standard-pressed-icon-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-pressed-selected-icon-color : var(--sys-color-on-secondary-container);
+    --comp-toolbar-standard-pressed-label-color : var(--sys-color-on-surface-variant);
+    --comp-toolbar-standard-pressed-selected-label-color : var(--sys-color-on-secondary-container);
+}
+
+.comp-toolbar {
+    background-color: var(--comp-toolbar-standard-container-color);
+    border-radius: var(--comp-toolbar-standard-container-shape);
+    display: inline-flex;
+    flex-direction: row;
+    padding: .5rem;
+    gap : .25rem;
+}
+
+.comp-toolbar.docked{
+    width: 100%;
+
+}

@@ -1,0 +1,26 @@
+:root {
+    --comp-divider-thickness : 0.063rem;
+    --comp-divider-color : var(--sys-color-outline-variant);
+}
+.divider {
+    width:100%;
+    border-bottom: var(--comp-divider-thickness) solid var(--comp-divider-color);
+}
+.divider-with-margin {
+    width: calc(100% - .5rem);
+    border-bottom: var(--comp-divider-thickness) solid var(--comp-divider-color);
+    margin-left : .5rem;
+    margin-right : .5rem;
+}
+.divider-inset {
+    width: calc(100% - 1rem);
+    border-bottom: var(--comp-divider-thickness) solid var(--comp-divider-color);
+    margin-left : 1rem;
+    margin-right : 0rem;
+}
+.divider-middle-inset {
+    width: calc(100% - 2rem);
+    border-bottom: var(--comp-divider-thickness) solid var(--comp-divider-color);
+    margin-left : 1rem;
+    margin-right : 1rem;
+}
